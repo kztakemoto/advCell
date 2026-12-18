@@ -299,30 +299,36 @@ def main():
                      for st_ in v.get("set_restarts", [])])
 
             if args.greedy:
-                dg, cg, _ = SA.run_greedy(eval_fn, n_tf, args.k_adv, base)
+                dg, cg, gi = SA.run_greedy(eval_fn, n_tf, args.k_adv, base)
                 d = rec.setdefault("greedy", {"delta": [], "cost": []})
                 d["delta"].append(dg); d["cost"].append(cg)
+                d.setdefault("sets_per_cell", []).append(
+                    [tf_names[i] for i in gi["set"]])
 
             # greedy with a narrowed pool (a control for "why not just use greedy at the same budget")
             if args.greedy_pool > 0:
                 rp = np.random.default_rng(args.seed + ci).choice(
                     n_tf, size=min(args.greedy_pool, n_tf), replace=False)
-                dg, cg, _ = SA.run_greedy_pooled(eval_fn, rp.tolist(),
-                                                 args.k_adv, base)
+                dg, cg, gi = SA.run_greedy_pooled(eval_fn, rp.tolist(),
+                                                  args.k_adv, base)
                 d = rec.setdefault("greedy_random_pool",
                                    {"delta": [], "cost": []})
                 d["delta"].append(dg); d["cost"].append(cg)
+                d.setdefault("sets_per_cell", []).append(
+                    [tf_names[i] for i in gi["set"]])
 
                 tk = ev.grad_topk(
                     torch.tensor(rp[:args.k_adv].tolist(), dtype=torch.long),
                     args.greedy_pool)
                 if tk is not None:
                     gp = sorted({int(x) for x in tk[0].tolist()})
-                    dg, cg, _ = SA.run_greedy_pooled(eval_fn, gp,
-                                                     args.k_adv, base)
+                    dg, cg, gi = SA.run_greedy_pooled(eval_fn, gp,
+                                                      args.k_adv, base)
                     d = rec.setdefault("greedy_grad_pool",
                                        {"delta": [], "cost": []})
                     d["delta"].append(dg); d["cost"].append(cg + 2)
+                    d.setdefault("sets_per_cell", []).append(
+                        [tf_names[i] for i in gi["set"]])
 
             if (args.order_sets > 0 and ci < args.order_cells
                     and not args.only_greedy):
@@ -346,7 +352,9 @@ def main():
                 "init_mean": st.mean(v["init"]) if v.get("init") else None,
                 "curve": v.get("curve"),
                 # gene symbols of [cell][restart][k]
-                "sets_restarts": v.get("sets_restarts")}
+                "sets_restarts": v.get("sets_restarts"),
+                # greedy: [cell][k] (deterministic, so no restarts)
+                "sets_per_cell": v.get("sets_per_cell")}
             for m, v in rec.items() if v["delta"]}
 
         print(f"\n  {'method':16s} {'Δ':>11s} {'cost':>10s}")
