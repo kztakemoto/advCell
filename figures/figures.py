@@ -18,6 +18,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 
 import figure_data as D
@@ -78,16 +79,22 @@ def figS1():
 # ---------------------------------------------------------------- fig 2
 def fig2():
     """Per-pathway regression slopes and correlations against additivity."""
-    path = os.path.join(HERE, D.ADDITIVITY_JSON)
-    if not os.path.exists(path):
-        print(f"[skip] fig2 needs {D.ADDITIVITY_JSON} "
-              f"(produced by summarize_additivity.py)")
-        return
-    res = json.load(open(path))["results"]
-    pws = sorted(res)
+    data = {}
+    for name, fname in (("Geneformer", D.ADDITIVITY_JSON),
+                        ("scGPT", D.ADDITIVITY_JSON_SCGPT)):
+        path = os.path.join(HERE, fname)
+        if not os.path.exists(path):
+            print(f"[skip] fig2 needs {fname} "
+                  f"(produced by summarize_additivity.py)")
+            return
+        data[name] = json.load(open(path))["results"]
+    pws = sorted(data["Geneformer"])
 
-    def get(p, k, field):
-        return [s for s in res[p]["summary"]
+    def get(model, p, k, field):
+        node = data[model].get(p)
+        if node is None:
+            return np.nan
+        return [s for s in node["summary"]
                 if s["k"] == k and s["kind"] == "random"][0][field]
 
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.4), sharey=True)
@@ -98,8 +105,10 @@ def fig2():
              [(1.0, "additive"), (0.9, None)]),
             (axes[1], "pearson", "Pearson $r$", [(1.0, "additive")])]:
         for k, c, m in styles:
-            ax.plot([get(p, k, field) for p in pws], ypos, m, color=c, ms=4,
-                    ls="none", label=f"$k$={k}")
+            ax.plot([get("Geneformer", p, k, field) for p in pws], ypos, m,
+                    color=c, ms=4, ls="none", label=f"$k$={k}")
+            ax.plot([get("scGPT", p, k, field) for p in pws], ypos, m,
+                    mfc="none", mec=c, mew=0.8, ms=4, ls="none")
         for x, lab in refs:
             ax.axvline(x, color="black", lw=0.7, ls="--" if lab else ":")
             if lab:
@@ -121,6 +130,12 @@ def fig2():
             lab.set_fontweight("bold")
     axes[0].set_ylim(-0.8, len(pws) + 0.6)
     axes[0].legend(fontsize=7, loc="lower left", bbox_to_anchor=(0.02, 0.02))
+    axes[1].legend(handles=[
+        Line2D([], [], marker="o", color=DARK, ls="none", ms=4,
+               label="Geneformer"),
+        Line2D([], [], marker="o", mfc="none", mec=DARK, mew=0.8,
+               ls="none", ms=4, label="scGPT")],
+        fontsize=7, loc="lower left", bbox_to_anchor=(0.02, 0.02))
     panel(axes[0], "a", -0.13, 1.02); panel(axes[1], "b", -0.06, 1.02)
     fig.tight_layout(pad=0.4)
     save_tight(fig, "fig2.pdf"); plt.close(fig)
@@ -169,7 +184,10 @@ def fig3a():
 
 def fig3b():
     """Budget coverage: the attack relative to greedy, against budget."""
-    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    # The figure is larger than the axes it needs: the panel letter sits outside
+    # the axes and tight_layout would otherwise shrink the axes to make room,
+    # which changes the tick density.
+    fig, ax = plt.subplots(figsize=(3.85, 2.45))
     budgets = np.array(D.BUDGETS)
     for model, c, m in [("Geneformer", DARK, "o"), ("scGPT", MID, "s")]:
         y = np.array(D.CURVES[model][("gradient", "unconditional")]) \
@@ -188,8 +206,9 @@ def fig3b():
     ax.text(2000, 0.06, "greedy cannot operate here", fontsize=6.5,
             ha="center", alpha=0.75)
     ax.legend(fontsize=7, loc="upper left")
+    panel(ax, "c", -0.32)
     fig.tight_layout(pad=0.3)
-    fig.savefig(out("fig3b.pdf")); plt.close(fig)
+    save_tight(fig, "fig3b.pdf"); plt.close(fig)
 
 
 # ---------------------------------------------------------------- fig 4a, 4b

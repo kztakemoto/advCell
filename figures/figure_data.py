@@ -122,3 +122,4 @@ SEARCH_PATHWAYS = ["P01", "P03", "P07", "P12", "P14"]
 # ---------------------------------------------------------------- fig2
 # Read from JSON at plot time; see figures.py:fig2.
 ADDITIVITY_JSON = "additivity_summary.json"
+ADDITIVITY_JSON_SCGPT = "additivity_summary_scgpt.json"
