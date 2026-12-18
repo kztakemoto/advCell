@@ -1,0 +1,224 @@
+{
+  "config": {
+    "additivity": "./additivity_results_18pw_scgpt/additivity.json",
+    "model": "scgpt",
+    "pathway_config": null,
+    "max_seq_len": 1200,
+    "kind": "random",
+    "out": "truncation_control_scgpt.json"
+  },
+  "per_k": {
+    "2": {
+      "no truncation": {
+        "n_cells": 19,
+        "n_rows": 3800,
+        "slope": 0.9649992696880061,
+        "pearson": 0.999042566613331,
+        "resid": -9.817606524417275e-06
+      },
+      "truncation": {
+        "n_cells": 881,
+        "n_rows": 176200,
+        "slope": 0.9386409297136658,
+        "pearson": 0.9786126798733326,
+        "resid": -2.3220616491103416e-06
+      }
+    },
+    "4": {
+      "no truncation": {
+        "n_cells": 19,
+        "n_rows": 3800,
+        "slope": 0.8920482866271631,
+        "pearson": 0.9937293791605206,
+        "resid": -6.176462298945377e-05
+      },
+      "truncation": {
+        "n_cells": 881,
+        "n_rows": 176200,
+        "slope": 0.8852303106669426,
+        "pearson": 0.9573243989495238,
+        "resid": -1.205592434197901e-05
+      }
+    },
+    "8": {
+      "no truncation": {
+        "n_cells": 18,
+        "n_rows": 3600,
+        "slope": 0.757809323316716,
+        "pearson": 0.9733961464659345,
+        "resid": -0.00028766637047131856
+      },
+      "truncation": {
+        "n_cells": 882,
+        "n_rows": 176400,
+        "slope": 0.8417015127457049,
+        "pearson": 0.9499939229791565,
+        "resid": -6.020606544012385e-05
+      }
+    }
+  },
+  "per_pathway": {
+    "P01": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 2,
+        "4": 2,
+        "8": 2
+      },
+      "n_cells": 50
+    },
+    "P02": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P03": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 3,
+        "4": 3,
+        "8": 3
+      },
+      "n_cells": 50
+    },
+    "P04": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P05": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P06": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P07": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 2,
+        "4": 2,
+        "8": 2
+      },
+      "n_cells": 50
+    },
+    "P08": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P09": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P10": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 2,
+        "4": 2,
+        "8": 2
+      },
+      "n_cells": 50
+    },
+    "P11": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P12": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P13": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P14": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P15": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P16": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "n_cells": 50
+    },
+    "P17": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 1,
+        "4": 1,
+        "8": 1
+      },
+      "n_cells": 50
+    },
+    "P18": {
+      "cell_len_median": 1200.0,
+      "n_no_truncation": {
+        "2": 2,
+        "4": 2,
+        "8": 2
+      },
+      "n_cells": 50
+    }
+  }
+}

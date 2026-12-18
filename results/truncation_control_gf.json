@@ -1,0 +1,224 @@
+{
+  "config": {
+    "additivity": "./additivity_results_18pw/additivity.json",
+    "model": "geneformer",
+    "pathway_config": "./data/pathway_config_geneformer.json",
+    "max_seq_len": 2048,
+    "kind": "random",
+    "out": "truncation_control_gf.json"
+  },
+  "per_k": {
+    "2": {
+      "no truncation": {
+        "n_cells": 202,
+        "n_rows": 40400,
+        "slope": 0.6131518434463815,
+        "pearson": 0.7893562058040925,
+        "resid": -7.107524293484073e-05
+      },
+      "truncation": {
+        "n_cells": 698,
+        "n_rows": 139600,
+        "slope": 0.3999824585833438,
+        "pearson": 0.6850457853028716,
+        "resid": 8.340514790704394e-05
+      }
+    },
+    "4": {
+      "no truncation": {
+        "n_cells": 201,
+        "n_rows": 40200,
+        "slope": 0.16366785290102506,
+        "pearson": 0.41873633704977803,
+        "resid": -0.0003483037302150062
+      },
+      "truncation": {
+        "n_cells": 699,
+        "n_rows": 139800,
+        "slope": 0.11638445975609571,
+        "pearson": 0.3494974325646041,
+        "resid": 0.00020801534340616972
+      }
+    },
+    "8": {
+      "no truncation": {
+        "n_cells": 201,
+        "n_rows": 40200,
+        "slope": 0.09407496166660276,
+        "pearson": 0.38800484184675976,
+        "resid": -0.0010113615968927222
+      },
+      "truncation": {
+        "n_cells": 699,
+        "n_rows": 139800,
+        "slope": 0.08297114875867292,
+        "pearson": 0.39600848653297854,
+        "resid": 0.00036542531886325883
+      }
+    }
+  },
+  "per_pathway": {
+    "P01": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    },
+    "P02": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 8,
+        "4": 8,
+        "8": 8
+      },
+      "n_cells": 50
+    },
+    "P03": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    },
+    "P04": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 9,
+        "4": 9,
+        "8": 9
+      },
+      "n_cells": 50
+    },
+    "P05": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 10,
+        "4": 9,
+        "8": 9
+      },
+      "n_cells": 50
+    },
+    "P06": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 10,
+        "4": 10,
+        "8": 10
+      },
+      "n_cells": 50
+    },
+    "P07": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 10,
+        "4": 10,
+        "8": 10
+      },
+      "n_cells": 50
+    },
+    "P08": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 15,
+        "4": 15,
+        "8": 15
+      },
+      "n_cells": 50
+    },
+    "P09": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 9,
+        "4": 9,
+        "8": 9
+      },
+      "n_cells": 50
+    },
+    "P10": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 13,
+        "4": 13,
+        "8": 13
+      },
+      "n_cells": 50
+    },
+    "P11": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    },
+    "P12": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 14,
+        "4": 14,
+        "8": 14
+      },
+      "n_cells": 50
+    },
+    "P13": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    },
+    "P14": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    },
+    "P15": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 18,
+        "4": 18,
+        "8": 18
+      },
+      "n_cells": 50
+    },
+    "P16": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 6,
+        "4": 6,
+        "8": 6
+      },
+      "n_cells": 50
+    },
+    "P17": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 14,
+        "4": 14,
+        "8": 14
+      },
+      "n_cells": 50
+    },
+    "P18": {
+      "cell_len_median": 2048.0,
+      "n_no_truncation": {
+        "2": 11,
+        "4": 11,
+        "8": 11
+      },
+      "n_cells": 50
+    }
+  }
+}
