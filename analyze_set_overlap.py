@@ -141,27 +141,51 @@ def iter_sets(j):
                         yield pw, m, k, float(d), set(s)
 
 
-def topk_sets(path, label, k):
-    """Top k per pathway from a score JSON (one set per pathway)."""
+def topk_sets(path, label, k, scores_key=None):
+    """Top k per pathway from a score JSON (one set per pathway).
+
+    The ranking is read from results[pw]["scores"], the form written by
+    make_single_gene_scores.py and by the differential-expression baselines.
+    A file that instead nests several rankings under keys of its own, as the
+    GPR/I-GPR output does under step_0, step_5 and so on, is rejected unless
+    --scores_key names the one to read: the rankings are different quantities
+    and which of them is meant cannot be inferred from the file.
+
+    Returns (rows, key_used).
+    """
     j = json.load(open(path, encoding="utf-8"))
     res = j.get("results", j)
-    out = []
+    out, used = [], None
     for pw, node in res.items():
         if not isinstance(node, dict):
             continue
-        sc = node.get("scores") if isinstance(node.get("scores"), dict) else None
-        if sc is None:
-            for key in sorted(node, reverse=True):
-                v = node.get(key)
-                if isinstance(v, dict) and isinstance(v.get("mean_scores"),
-                                                      dict):
-                    sc = v["mean_scores"]
-                    break
+        if scores_key:
+            sub = node.get(scores_key)
+            if not isinstance(sub, dict):
+                continue
+            sc = sub.get("mean_scores") or sub.get("scores")
+            used = used or f"{scores_key}.mean_scores"
+        else:
+            sc = node.get("scores") if isinstance(node.get("scores"), dict) else None
+            if sc is None:
+                nested = sorted(kk for kk, v in node.items()
+                                if isinstance(v, dict)
+                                and (isinstance(v.get("mean_scores"), dict)
+                                     or isinstance(v.get("scores"), dict)))
+                if nested:
+                    raise SystemExit(
+                        f"{path}: pathway {pw} has no top-level 'scores'. "
+                        f"It nests rankings under {nested}, which are different "
+                        f"quantities. Pass --scores_key to name the one to read, "
+                        f"or supply a single-gene score file written by "
+                        f"make_single_gene_scores.py."
+                    )
+            used = used or "scores"
         if not sc:
             continue
         out.append((pw, label, k, float("nan"),
                     set(sorted(sc, key=lambda g: -sc[g])[:k])))
-    return out
+    return out, used
 
 
 def main():
@@ -171,6 +195,10 @@ def main():
     ap.add_argument("--protocols", required=True)
     ap.add_argument("--scores", nargs=2, action="append", default=[],
                     metavar=("LABEL", "PATH"))
+    ap.add_argument("--scores_key", default=None,
+                    help="sub-key of a --scores file to read (e.g. step_20). "
+                         "Only needed for a file that nests several rankings; "
+                         "a single-gene score file needs no key.")
     ap.add_argument("--n_vocab", type=int, default=2632)
     ap.add_argument("--rho_null", type=float, default=0.10,
                     help="Decision criterion. Fix it before looking at the results. "
@@ -218,7 +246,10 @@ def main():
             print(f"[skip] {path}")
             continue
         for k in ks:
-            for pw, m, kk, d, S in topk_sets(path, label, k):
+            sets_k, key_used = topk_sets(path, label, k, args.scores_key)
+            if k == ks[0]:
+                print(f"  [{label}] read from: {key_used}")
+            for pw, m, kk, d, S in sets_k:
                 if pw not in protos:
                     continue
                 h, w, full = best_hit(S, protos[pw])
